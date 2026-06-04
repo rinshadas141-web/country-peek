@@ -1,0 +1,38 @@
+.favourites {
+  flex: 1;
+  padding: 2rem 0;
+}
+
+.favourites-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  text-align: center;
+}
+
+.favourites h2 {
+  font-size: 2.5rem;
+  color: #2c3e50;
+  margin-bottom: 1rem;
+}
+
+.favourites p {
+  font-size: 1.1rem;
+  color: #666;
+}
+
+.coming-soon {
+  color: #95a5a6;
+  font-style: italic;
+  margin-top: 1rem;
+}
+
+@media (max-width: 768px) {
+  .favourites-container {
+    padding: 0 1rem;
+  }
+
+  .favourites h2 {
+    font-size: 1.8rem;
+  }
+}
