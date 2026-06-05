@@ -1,6 +1,14 @@
+import { useNavigate } from 'react-router-dom';
+
 export default function CountryCard({ country }) {
+  const navigate = useNavigate();
+
+  const handleCardClick = () => {
+    navigate(`/country/${country.cca3}`);
+  };
+
   return (
-    <div className="country-card">
+    <div className="country-card" onClick={handleCardClick}>
       <img 
         src={country.flags?.svg} 
         alt={`Flag of ${country.name?.common}`}
