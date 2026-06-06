@@ -1,0 +1,98 @@
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  --bg-color: #f5f7fb;
+  --surface-color: #ffffff;
+  --card-color: #ffffff;
+  --text-color: #111827;
+  --muted-text: #4b5563;
+  --border-color: #d1d5db;
+  --primary-color: #2563eb;
+  --primary-strong: #1d4ed8;
+  --header-bg: #2563eb;
+  --header-text: #ffffff;
+  --input-bg: #f8fafc;
+  --shadow-color: rgba(15, 23, 42, 0.08);
+  --error-bg: #fef2f2;
+  --error-text: #b91c1c;
+  --info-bg: #ffffff;
+
+  color-scheme: light dark;
+  color: var(--text-color);
+  background-color: var(--bg-color);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+[data-theme="dark"] {
+  --bg-color: #111827;
+  --surface-color: #1e293b;
+  --card-color: #111827;
+  --text-color: #f8fafc;
+  --muted-text: #cbd5e1;
+  --border-color: #334155;
+  --primary-color: #60a5fa;
+  --primary-strong: #3b82f6;
+  --header-bg: #0f172a;
+  --header-text: #f8fafc;
+  --input-bg: #0f172a;
+  --shadow-color: rgba(0, 0, 0, 0.35);
+  --error-bg: #7f1d1d;
+  --error-text: #fca5a5;
+  --info-bg: #111827;
+}
+
+a {
+  font-weight: 500;
+  color: var(--primary-color);
+  text-decoration: inherit;
+}
+
+a:hover {
+  color: #1d4ed8;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: var(--primary-color);
+  color: var(--header-text);
+  cursor: pointer;
+  transition: border-color 0.25s, background-color 0.25s, box-shadow 0.25s;
+}
+
+button:hover {
+  background-color: var(--primary-strong);
+}
+
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+* {
+  box-sizing: border-box;
+}
