@@ -14,12 +14,17 @@ export default function Header() {
         </div>
 
         <div className="header-actions">
-          <nav className="nav">
+          <nav className="nav" aria-label="Primary navigation">
             <Link to="/" className="nav-link">Home</Link>
             <Link to="/favourites" className="nav-link">Favourites</Link>
           </nav>
 
-          <button className="theme-toggle" onClick={toggleTheme}>
+          <button
+            type="button"
+            className="theme-toggle"
+            onClick={toggleTheme}
+            aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+          >
             {theme === 'dark' ? 'Switch to Light' : 'Switch to Dark'}
           </button>
         </div>

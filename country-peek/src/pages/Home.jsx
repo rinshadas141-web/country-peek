@@ -24,20 +24,21 @@ export default function Home() {
   };
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      if (searchInput.trim() === '') {
-        setCountries([]);
-        setError('');
-        setRegionFilter('all');
-        return;
-      }
+    const trimmedSearch = searchInput.trim();
 
+    if (trimmedSearch === '') {
+      setCountries([]);
+      setError('');
+      return;
+    }
+
+    const timer = setTimeout(() => {
       const fetchCountries = async () => {
         setLoading(true);
         setError('');
         try {
           const response = await fetch(
-            `https://restcountries.com/v3.1/name/${searchInput}`
+            `https://restcountries.com/v3.1/name/${encodeURIComponent(trimmedSearch)}`
           );
 
           if (!response.ok) {
@@ -48,7 +49,7 @@ export default function Home() {
           setCountries(data);
         } catch (err) {
           setCountries([]);
-          setError(`No countries found matching "${searchInput}"`);
+          setError(`No countries found matching "${trimmedSearch}"`);
         } finally {
           setLoading(false);
         }
@@ -72,12 +73,14 @@ export default function Home() {
 
     return [...filtered].sort((a, b) => {
       if (sortOption === 'population') {
-        return b.population - a.population;
+        return (b.population || 0) - (a.population || 0);
       }
 
-      return a.name.common.localeCompare(b.name.common);
+      return (a.name?.common || '').localeCompare(b.name?.common || '');
     });
   }, [countries, regionFilter, sortOption]);
+
+  const hasSearch = searchInput.trim() !== '';
 
   return (
     <main className="home">
@@ -90,11 +93,13 @@ export default function Home() {
             type="text"
             className="search-input"
             placeholder="Search for a country..."
+            aria-label="Search countries by name"
             value={searchInput}
             onChange={handleSearchChange}
+            autoComplete="off"
           />
 
-          {countries.length > 0 && (
+          {countries.length > 0 && hasSearch && (
             <FilterBar
               regionFilter={regionFilter}
               sortOption={sortOption}
@@ -105,9 +110,17 @@ export default function Home() {
           )}
         </div>
 
-        {loading && <p className="loading-message">Loading...</p>}
+        {loading && (
+          <p className="loading-message" role="status" aria-live="polite">
+            Loading...
+          </p>
+        )}
 
-        {error && <p className="error-message">{error}</p>}
+        {error && (
+          <p className="error-message" role="alert" aria-live="assertive">
+            {error}
+          </p>
+        )}
 
         {filteredCountries.length > 0 && (
           <div className="countries-grid">
@@ -117,11 +130,11 @@ export default function Home() {
           </div>
         )}
 
-        {!loading && !error && searchInput && filteredCountries.length === 0 && (
+        {!loading && !error && hasSearch && filteredCountries.length === 0 && (
           <p className="info-message">No countries match this combination of search, region, and sort.</p>
         )}
 
-        {!searchInput && (
+        {!hasSearch && (
           <div className="info-section">
             <h3>How to use CountryPeek</h3>
             <ul>

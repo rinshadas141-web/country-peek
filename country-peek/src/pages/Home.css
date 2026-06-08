@@ -81,6 +81,10 @@
 }
 
 .country-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 360px;
   background-color: var(--card-color);
   border-radius: 16px;
   overflow: hidden;
@@ -89,9 +93,42 @@
   cursor: pointer;
 }
 
-.country-card:hover {
+.country-card:hover,
+.country-card:focus-visible {
   transform: translateY(-5px);
   box-shadow: 0 16px 35px rgba(0, 0, 0, 0.14);
+  outline: none;
+}
+
+.country-card:focus-visible {
+  outline: 4px solid rgba(37, 99, 235, 0.35);
+  outline-offset: 2px;
+}
+
+.fav-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 1;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background-color: rgba(255, 255, 255, 0.92);
+  color: var(--text-color);
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.fav-btn:hover,
+.fav-btn:focus-visible {
+  background-color: rgba(255, 255, 255, 1);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.fav-btn.saved {
+  background-color: var(--primary-color);
+  color: var(--header-text);
 }
 
 .country-flag {

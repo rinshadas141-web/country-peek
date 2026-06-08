@@ -25,6 +25,11 @@ export function useCountry(code) {
         }
 
         const data = await response.json();
+
+        if (!data || data.length === 0) {
+          throw new Error('Country not found');
+        }
+
         // The API returns an array, we need the first element
         setCountry(data[0]);
       } catch (err) {
