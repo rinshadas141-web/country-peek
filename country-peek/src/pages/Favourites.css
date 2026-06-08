@@ -1,0 +1,45 @@
+.favourites {
+  flex: 1;
+  padding: 2rem 0;
+}
+
+.favourites-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  text-align: center;
+}
+
+.favourites h2 {
+  font-size: 2.5rem;
+  color: var(--text-color);
+  margin-bottom: 1rem;
+}
+
+.favourites p {
+  font-size: 1.1rem;
+  color: var(--muted-text);
+}
+
+.favourites-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.coming-soon {
+  color: var(--muted-text);
+  font-style: italic;
+  margin-top: 1rem;
+}
+
+@media (max-width: 768px) {
+  .favourites-container {
+    padding: 0 1rem;
+  }
+
+  .favourites h2 {
+    font-size: 1.8rem;
+  }
+}
